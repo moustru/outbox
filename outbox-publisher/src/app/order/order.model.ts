@@ -1,0 +1,24 @@
+import {
+  Column,
+  DataType,
+  IsUUID,
+  Model,
+  PrimaryKey,
+  Table,
+} from 'sequelize-typescript';
+import type { OrderStatus } from './order.interface';
+
+@Table({
+  tableName: 'outbox',
+})
+export class OrderModel extends Model {
+  @PrimaryKey
+  @IsUUID(4)
+  @Column({
+    type: DataType.UUID,
+  })
+  declare id: string;
+
+  @Column
+  status: OrderStatus;
+}
