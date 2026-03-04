@@ -10,6 +10,7 @@ import type { OrderStatus } from '../interfaces/order.interface';
 
 @Table({
   tableName: 'outbox',
+  timestamps: false,
 })
 export class OrderModel extends Model {
   @PrimaryKey

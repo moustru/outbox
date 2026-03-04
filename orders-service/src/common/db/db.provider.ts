@@ -7,6 +7,8 @@ export const DbProvider = {
   provide: SEQUELIZE,
   inject: [ConfigService],
   useFactory: async (config: ConfigService) => {
+    const isDev = config.getOrThrow('NODE_ENV') === 'development';
+
     const sequelize = new Sequelize({
       dialect: 'postgres',
       host: config.getOrThrow('DB_HOST'),
@@ -18,8 +20,11 @@ export const DbProvider = {
 
     sequelize.addModels([OrderModel]);
 
-    await sequelize.query('DISCARD ALL;');
-    await sequelize.sync();
+    if (isDev) {
+      await sequelize.query('DISCARD ALL;');
+
+      await sequelize.sync();
+    }
 
     return sequelize;
   },

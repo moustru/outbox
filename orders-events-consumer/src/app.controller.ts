@@ -1,12 +1,18 @@
-import { Controller, Get } from '@nestjs/common';
-import { AppService } from './app.service';
+import { Controller, Logger } from '@nestjs/common';
+import {
+  Ctx,
+  EventPattern,
+  KafkaContext,
+  Payload,
+} from '@nestjs/microservices';
 
 @Controller()
 export class AppController {
-  constructor(private readonly appService: AppService) {}
+  private logger = new Logger();
 
-  @Get()
-  getHello(): string {
-    return this.appService.getHello();
+  @EventPattern('orders.events')
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/require-await
+  async handleOrderCreated(@Payload() message: any, @Ctx() ctx: KafkaContext) {
+    this.logger.log('Новое событие!' + message);
   }
 }
